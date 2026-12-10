@@ -10,6 +10,24 @@ $$
 
 computed by exact diagonalization in Python.
 
+## Physics background
+
+**The model.** Each site carries a spin-½, and neighbouring spins interact through $J\,\mathbf{S}_i \cdot \mathbf{S}_{i+1}$. With $J > 0$ the coupling is antiferromagnetic: neighbours lower their energy by pointing in opposite directions.
+
+**Why the answer is not obvious.** Two simple guesses for the ground state, compared with the exact result (energy per site, $J = 1$):
+
+| State | Picture | $E_0/N$ |
+|---|---|---|
+| Néel (classical) | ↑↓↑↓↑↓ | $-0.25$ |
+| Dimer (singlet pairs) | (↑↓−↓↑)(↑↓−↓↑)… | $-0.375$ |
+| Exact (Bethe ansatz) | quantum superposition | $\tfrac14 - \ln 2 \approx -0.443$ |
+
+The Néel state only gains energy from the $S^z S^z$ part of each bond. The dimer state gains a lot on half the bonds (a singlet has $\mathbf{S}_i\cdot\mathbf{S}_j = -\tfrac34$) but nothing on the others. The true ground state beats both by spreading singlet correlations across all bonds at once. That compromise is a genuinely many-body effect, and it is why we need numerics or the Bethe ansatz.
+
+**Gapless chain.** For spin-½, the excitation gap vanishes as $N \to \infty$. Integer-spin chains behave differently: they have a finite energy gap (the Haldane gap), estimated at $\Delta \approx 0.41048\,J$ for $S = 1$ by quantum Monte Carlo (Todo & Kato, *Phys. Rev. Lett.* **87**, 047203, 2001). Extending this code to $S = 1$ is a planned next step.
+
+**Why exact diagonalization runs out.** The Hilbert space has dimension $2^N$: about a million states at $N = 20$. Beyond a few dozen sites, methods that never store the full state are needed, such as quantum Monte Carlo and tensor networks (DMRG).
+
 
 ## Results so far
 
