@@ -52,3 +52,12 @@ The finite chains approach the exact infinite-chain value from below as $N$ grow
 
 ## Status
 In progress. This follows my [QHO solver](https://github.com/katerynachechotka-p/qho-solver), which uses the same pipeline: build $H$ as a matrix, diagonalize, benchmark against an exact result, check convergence.
+
+
+## References
+
+- H. Bethe, "Zur Theorie der Metalle," *Z. Phys.* **71**, 205 (1931): the Bethe ansatz
+- L. Hulthén, *Arkiv för Matematik, Astronomi och Fysik* **26A** (1938): the exact ground-state energy $\tfrac14 - \ln 2$
+- F. D. M. Haldane, *Phys. Rev. Lett.* **50**, 1153 (1983): integer-spin chains have a gap
+- S. Todo and K. Kato, *Phys. Rev. Lett.* **87**, 047203 (2001): cluster algorithms for general-S spin chains
+- A. W. Sandvik, "Computational Studies of Quantum Spin Systems," *AIP Conf. Proc.* **1297**, 135 (2010): lecture notes on exact diagonalization and quantum Monte Carlo
