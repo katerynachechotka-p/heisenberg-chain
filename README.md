@@ -43,6 +43,19 @@ Ground-state energy per site, periodic chain, $J = 1$ (dense exact diagonalizati
 
 The finite chains approach the exact infinite-chain value from below as $N$ grows.
 
+## Figures
+
+**XXZ chain.** Ground-state energy per site against anisotropy Δ. Exact
+diagonalization matches the ferromagnetic result Δ/4 for Δ < −1 and the
+second-order Néel result −Δ/4 − 1/(4Δ) for large Δ.
+
+![XXZ energy](figures/xxz_energy.png)
+
+**Entanglement.** The half-chain entropy grows as (c/3) ln N, as conformal
+field theory predicts. A fit over N = 4–12 gives c ≈ 0.95 (exact value: c = 1).
+
+![Entropy scaling](figures/entropy_scaling.png)
+
 ## Status
 In progress. This follows my [QHO solver](https://github.com/katerynachechotka-p/qho-solver), which uses the same pipeline: build $H$ as a matrix, diagonalize, benchmark against an exact result, check convergence.
 
