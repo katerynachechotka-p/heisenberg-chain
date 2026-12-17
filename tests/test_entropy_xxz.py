@@ -46,3 +46,32 @@ def test_entropy_symmetric_under_swapping_halves():
     w, v = np.linalg.eigh(heisenberg(N))
     psi = v[:, 0]
     assert np.isclose(half_chain_entropy(psi, N, cut=3), half_chain_entropy(psi, N, cut=5))
+
+
+
+# ---------- XXZ chain ----------
+
+def test_xxz_at_delta_one_is_heisenberg():
+    N = 6
+    assert np.allclose(xxz(N, 1.0), heisenberg(N))
+
+
+def test_xy_model_matches_free_fermions():
+    # At Delta = 0, Sx Sx + Sy Sy = (S+_i S-_j + S-_i S+_j) / 2 is a hopping term.
+    # The Jordan-Wigner transformation turns the chain into free fermions with
+    # single-particle energies eps_k = cos k (sign of J/2 hopping absorbed by k -> k + pi).
+    # The ground state fills the N/2 lowest levels. For N = 10 the number of fermions
+    # N/2 = 5 is odd, so the fermions see periodic boundary conditions: k = 2 pi m / N.
+    N = 10
+    k = 2 * np.pi * np.arange(N) / N
+    eps = np.cos(k)                             # single-particle energies (J = 1)
+    E_free = np.sort(eps)[: N // 2].sum()       # fill the N/2 lowest levels (half filling)
+    E_ed = np.linalg.eigvalsh(xxz(N, 0.0))[0]
+    assert np.isclose(E_ed, E_free)
+
+
+def test_ferromagnetic_energy_is_exact():
+    # For Delta < -1 the fully polarized state is the ground state, E0 = N * Delta / 4.
+    N, Delta = 6, -1.5
+    assert np.isclose(np.linalg.eigvalsh(xxz(N, Delta))[0], N * Delta / 4)
+
