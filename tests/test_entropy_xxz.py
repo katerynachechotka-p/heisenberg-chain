@@ -1,6 +1,4 @@
 
-Test entropy xxz
- · PY
 """
 test_entropy_xxz.py
 Checks on entanglement entropy and on the XXZ Hamiltonian.
