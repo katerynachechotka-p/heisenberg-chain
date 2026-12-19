@@ -16,3 +16,19 @@ One spin lives in $\mathbb{C}^2$; $N$ spins live in $\mathbb{C}^{2^N}$. An opera
 $$O_i = \underbrace{I \otimes \dots \otimes I}_{i} \otimes O \otimes \underbrace{I \otimes \dots \otimes I}_{N-i-1}.$$
 
 This is site_op(O, i, N) in hamiltonian.py, built with np.kron. Each bond adds $S^x_i S^x_{i+1} + S^y_i S^y_{i+1} + S^z_i S^z_{i+1}$; periodic boundaries add the bond $(N-1, 0)$.
+
+
+2. Using symmetry: total $S^z$ blocks
+
+Write $\mathbf{S}_i\cdot\mathbf{S}_j = S^z_i S^z_j + \tfrac12\left(S^+_i S^-_j + S^-_i S^+_j\right)$.
+
+- $S^z_i S^z_j$ is diagonal: $+\tfrac14$ if the spins are parallel, $-\tfrac14$ if antiparallel.
+- $S^+_i S^-_j$ flips an antiparallel pair $\downarrow\uparrow \to \uparrow\downarrow$, so it never changes the number of up spins.
+
+So $H$ commutes with $S^z_{\text{tot}}$ and splits into $N+1$ blocks, one for each number of up spins $n_\uparrow$, of size $\binom{N}{n_\uparrow}$. The ground state sits in $n_\uparrow = N/2$: for $N = 20$ that block has 184,756 states instead of $2^{20} \approx 10^6$.
+
+In blocks.py each basis state is stored as an integer whose bits are the spins (1 = up). A pair flip is an XOR: `s ^ ((1 << i) | (1 << j))`.
+
+3. Lanczos: only the lowest eigenvalue
+
+Dense diagonalization costs $O(D^3)$ and stores $D^2$ numbers. We only need the ground state, so `scipy.sparse.linalg.eigsh(H, k=1, which='SA')` uses the Lanczos method: it builds a small Krylov space $\{v, Hv, H^2v, \dots\}$ using only matrix–vector products, which are cheap for a sparse $H$ (about $N$ nonzeros per row).
