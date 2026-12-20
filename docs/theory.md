@@ -32,3 +32,15 @@ In blocks.py each basis state is stored as an integer whose bits are the spins (
 3. Lanczos: only the lowest eigenvalue
 
 Dense diagonalization costs $O(D^3)$ and stores $D^2$ numbers. We only need the ground state, so `scipy.sparse.linalg.eigsh(H, k=1, which='SA')` uses the Lanczos method: it builds a small Krylov space $\{v, Hv, H^2v, \dots\}$ using only matrix–vector products, which are cheap for a sparse $H$ (about $N$ nonzeros per row).
+
+
+4. Entanglement entropy
+
+Split the chain into a left part A and a right part B. Reshape the state vector into a matrix $M$ with rows indexed by A and columns by B, and take its SVD. The singular values $s_k$ are the Schmidt coefficients:
+
+$$|\psi\rangle = \sum_k s_k\, |a_k\rangle |b_k\rangle, \qquad S = -\sum_k s_k^2 \ln s_k^2.$$
+
+- Product state: one nonzero $s_k$, so $S = 0$.
+- Singlet: $s_1 = s_2 = 1/\sqrt2$, so $S = \ln 2$.
+
+For a critical chain, conformal field theory predicts $S = \tfrac{c}{3}\ln(N/\pi) + \text{const}$ for a periodic chain cut in half (Calabrese & Cardy, 2004). The Heisenberg chain has $c = 1$; scripts/entropy_scaling.py fits $c \approx 0.95$ from $N = 4$ to $12$.
