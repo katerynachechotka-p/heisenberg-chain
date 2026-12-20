@@ -59,6 +59,17 @@ field theory predicts. A fit over N = 4–12 gives c ≈ 0.95 (exact value: c = 
 ## Status
 In progress. This follows my [QHO solver](https://github.com/katerynachechotka-p/qho-solver), which uses the same pipeline: build $H$ as a matrix, diagonalize, benchmark against an exact result, check convergence.
 
+## How to run
+
+```bash
+git clone https://github.com/katerynachechotka-p/heisenberg-chain.git
+cd heisenberg-chain
+pip install -r requirements.txt
+
+python -m pytest tests            # 22 tests: two-spin, S^z blocks, Bethe limit, entropy, XXZ
+python scripts/entropy_scaling.py # entanglement fit -> figures/entropy_scaling.png
+python scripts/run_phase_diagram.py  # XXZ scan -> figures/xxz_energy.png (about 2 min)
+```
 
 ## References
 
