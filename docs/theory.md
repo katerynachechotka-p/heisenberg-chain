@@ -44,3 +44,16 @@ $$|\psi\rangle = \sum_k s_k\, |a_k\rangle |b_k\rangle, \qquad S = -\sum_k s_k^2 
 - Singlet: $s_1 = s_2 = 1/\sqrt2$, so $S = \ln 2$.
 
 For a critical chain, conformal field theory predicts $S = \tfrac{c}{3}\ln(N/\pi) + \text{const}$ for a periodic chain cut in half (Calabrese & Cardy, 2004). The Heisenberg chain has $c = 1$; scripts/entropy_scaling.py fits $c \approx 0.95$ from $N = 4$ to $12$.
+
+
+5. The XXZ chain
+
+$$H = J\sum_i \left(S^x_i S^x_{i+1} + S^y_i S^y_{i+1} + \Delta\, S^z_i S^z_{i+1}\right)$$
+
+| Range | Phase | Check |
+|---|---|---|
+| $\Delta < -1$ | ferromagnet | $E_0/N = \Delta/4$ exactly |
+| $-1 < \Delta \le 1$ | gapless, critical | $\Delta = 0$ maps to free fermions (Jordan–Wigner) |
+| $\Delta > 1$ | gapped Néel antiferromagnet | $E_0/N \approx -\Delta/4 - 1/(4\Delta)$ for large $\Delta$ |
+
+The large-$\Delta$ result is second-order perturbation theory: each bond of the Néel state can swap its antiparallel pair (matrix element $J/2$) at an energy cost of $\Delta$ (two neighbouring bonds become parallel), giving $-(1/2)^2/\Delta$ per bond.
