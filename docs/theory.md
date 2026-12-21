@@ -57,3 +57,12 @@ $$H = J\sum_i \left(S^x_i S^x_{i+1} + S^y_i S^y_{i+1} + \Delta\, S^z_i S^z_{i+1}
 | $\Delta > 1$ | gapped Néel antiferromagnet | $E_0/N \approx -\Delta/4 - 1/(4\Delta)$ for large $\Delta$ |
 
 The large-$\Delta$ result is second-order perturbation theory: each bond of the Néel state can swap its antiparallel pair (matrix element $J/2$) at an energy cost of $\Delta$ (two neighbouring bonds become parallel), giving $-(1/2)^2/\Delta$ per bond.
+
+
+6. Finite-size effects
+
+Finite periodic chains sit below the infinite-chain energy $\tfrac14 - \ln 2 \approx -0.4431$. Conformal field theory gives the leading correction
+
+$$\frac{E_0}{N} - e_\infty = -\frac{\pi c\, v}{6N^2} = -\frac{\pi^2}{12 N^2},$$
+
+with central charge $c = 1$ and spin-wave velocity $v = \pi/2$. At $N = 16$ this predicts $-0.00321$; exact diagonalization gives $-0.00325$. The small extra amount comes from logarithmic corrections. tests/test_bethe.py checks this to within 5%.
